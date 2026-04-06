@@ -1,0 +1,110 @@
+# ============================================================
+# LLIE Benchmark 统一实验协议
+# 所有模型（Ours/Zero-DCE++/SCI/ReLLIE）必须继承此配置
+# ============================================================
+
+# 随机种子（所有实验必须相同）
+seed: 0
+
+# 输入输出范围
+img_range: [0.0, 1.0]
+color_space: srgb  # RGB主实验
+
+# 训练配置
+train:
+  crop_size: 256
+  batch_size: 16           # 若显存不够则减半并翻倍iters
+  augment:
+    hflip: true
+    vflip: true
+    rot90: true
+    color_jitter: false
+  optimizer: adam
+  lr: 0.0001
+  weight_decay: 0.0
+  lr_schedule: cosine
+  warmup_iters: 1000
+  total_iters: 200000      # 统一更新步数
+  val_interval: 5000
+  save_interval: 5000
+  log_interval: 100
+  gradient_clip: null      # 是否梯度裁剪
+
+# 测试配置
+test:
+  tile_infer: false        # 若要tile：所有方法统一
+  tile_size: 256
+  tile_overlap: 16
+  tta: false               # 测试时增强
+  save_images: true
+  clamp: true              # 输出clip到[0,1]
+  center_crop: null        # 推理时是否中心裁剪
+
+# 数据加载
+dataloader:
+  num_workers: 8
+  pin_memory: true
+  prefetch_factor: 2
+
+# 日志与保存
+logging:
+  use_tensorboard: true
+  use_wandb: false
+  save_val_images: true
+  val_save_n: 8            # 验证时保存多少张图
+
+# ============================================================
+# 训练预算一致性硬规则：
+# seen_patches = batch_size × total_iters
+# 
+# 如果某模型 batch 只能用 8（而 common 是 16），
+# 则把它 total_iters 翻倍到 400000
+# ============================================================
+
+# 数据集相关路径（相对于 project_root/data/）
+datasets:
+  LOLv2-Rea:
+    low_dir: "LOLv2-Rea/Train/Low"
+    gt_dir: "LOLv2-Rea/Train/Normal"
+    test_low_dir: "LOLv2-Rea/Test/Low"
+    test_gt_dir: "LOLv2-Rea/Test/Normal"
+    
+  LSRW:
+    low_dir: "LSRW/Train/Low"
+    gt_dir: "LSRW/Train/High"           # LSRW 用 High 而不是 Normal
+    test_low_dir: "LSRW/Test/Low"
+    test_gt_dir: "LSRW/Test/High"
+    
+  BrighteningTrain:
+    low_dir: "BrighteningTrain/low"     # 小写
+    gt_dir: "BrighteningTrain/high"     # 小写
+    # 无官方划分，按 80/10/10 split
+    
+  LOLv1_eval15:
+    test_low_dir: "LOLv1_eval15/low"    # 小写
+    test_gt_dir: "LOLv1_eval15/high"    # 小写
+    
+  LOLv1_train:
+    low_dir: "LOLv1_train/low"
+    gt_dir: "LOLv1_train/high"
+    
+  SID:
+    # RAW数据，附录实验
+    train_dir: "SID/train"
+    test_dir: "SID/test"
+
+# 评测指标
+metrics:
+  - PSNR
+  - SSIM
+  - LPIPS
+  - NIQE      # 可选，无参考指标
+
+# 方法名称（论文表格统一使用）
+method_names:
+  - LIME
+  - NPE
+  - Zero-DCE++
+  - SCI
+  - ReLLIE
+  - Ours

@@ -1,0 +1,31 @@
+# ============================================================
+# SCI - LOLv2-Rea Training Config
+# Self-Calibrated Illumination Learning
+# ============================================================
+
+method: SCI
+exp_group: A_in_domain
+train_set: LOLv2-Rea
+
+train_list: splits/lolv2_rea_train.txt
+val_list: splits/lolv2_rea_val.txt
+test_list: splits/lolv2_rea_test.txt
+
+model:
+  type: sci
+  # SCI 模型配置
+  stages: 3
+  channels: 32
+
+loss:
+  reconstruction: l1
+  illumination_smooth: 0.1
+  reflectance_smooth: 0.5
+  
+train:
+  lr: 0.0001
+  lr_schedule: constant    # 固定学习率，避免Cosine T_max=0
+  warmup_iters: 0
+
+dataloader:
+  num_workers: 0  # 禁用多进程，避免small dataset deadlock

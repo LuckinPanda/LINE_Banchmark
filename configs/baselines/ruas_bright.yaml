@@ -1,0 +1,26 @@
+# ============================================================
+# RUAS - BrighteningTrain Training Config
+# Retinex-inspired Unrolling with Architecture Search
+# ============================================================
+
+method: RUAS
+exp_group: A_in_domain
+train_set: BrighteningTrain
+
+train_list: splits/bright_train.txt
+val_list: splits/bright_val.txt
+test_list: splits/bright_test.txt
+
+model:
+  type: ruas
+  channel: 32
+  iem_nums: 3
+  nrm_nums: 3
+
+loss:
+  reconstruction: l1
+  illumination_smooth: 0.1
+  
+train:
+  lr: 0.0001
+  total_iters: 200000

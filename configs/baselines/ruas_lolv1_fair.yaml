@@ -1,0 +1,51 @@
+# ============================================================
+# RUAS - LOLv1 Training Config (Fair Setting)
+# 150 epochs 公平对比设置
+# ============================================================
+
+method: RUAS
+exp_group: A_cross_domain_fair
+train_set: LOLv1
+
+train_list: splits/lolv1_train.txt
+val_list: splits/lolv1_val.txt
+test_list: splits/lolv1_test.txt
+
+model:
+  type: ruas
+
+loss:
+  reconstruction: 1.0
+  illumination_smoothness: 0.01
+  
+train:
+  lr: 0.0001
+  lr_schedule: cosine
+  warmup_iters: 0
+  unsupervised: false
+  total_iters: 4200
+  batch_size: 16
+  crop_size: 256
+  save_interval: 500
+  val_interval: 500
+  log_interval: 100
+
+dataloader:
+  num_workers: 0
+  pin_memory: true
+  prefetch_factor: 2
+
+test:
+  save_images: true
+  tile_infer: false
+  clamp: true
+
+logging:
+  use_tensorboard: true
+  use_wandb: false
+  save_val_images: true
+  val_save_n: 8
+
+img_range: [0.0, 1.0]
+color_space: srgb
+seed: 0

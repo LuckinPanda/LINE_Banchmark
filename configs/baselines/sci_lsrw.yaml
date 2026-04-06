@@ -1,0 +1,26 @@
+# ============================================================
+# SCI - LSRW Training Config
+# Self-Calibrated Illumination Learning
+# ============================================================
+
+method: SCI
+exp_group: A_in_domain
+train_set: LSRW
+
+train_list: splits/lsrw_train.txt
+val_list: splits/lsrw_val.txt
+test_list: splits/lsrw_test.txt
+
+model:
+  type: sci
+  stages: 3
+  channels: 32
+
+loss:
+  reconstruction: l1
+  illumination_smooth: 0.1
+  reflectance_smooth: 0.5
+  
+train:
+  lr: 0.0001
+  total_iters: 200000

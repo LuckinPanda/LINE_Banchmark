@@ -1,0 +1,33 @@
+# ============================================================
+# Ablation: Ours without RL module
+# ============================================================
+
+method: Ours-w/o-RL
+exp_group: F_ablation
+train_set: LOLv2-Rea
+
+train_list: splits/lolv2_rea_train.txt
+val_list: splits/lolv2_rea_val.txt
+test_list: splits/lolv2_rea_test.txt
+
+model:
+  type: retinex_adarenet
+  decompose:
+    channels: 64
+    num_blocks: 6
+  adjust:
+    channels: 32
+    num_blocks: 4
+  # 禁用 RL 模块
+  rl:
+    enabled: false
+    
+loss:
+  reconstruction: l1
+  perceptual: vgg
+  perceptual_weight: 0.1
+  consistency: 0.01
+  
+train:
+  lr: 1e-4
+  total_iters: 200000

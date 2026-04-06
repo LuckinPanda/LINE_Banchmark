@@ -1,0 +1,34 @@
+# ============================================================
+# Ours (Retinex-AdaReNet) - BrighteningTrain Training Config
+# ============================================================
+
+method: Ours
+exp_group: A_in_domain
+train_set: BrighteningTrain
+
+train_list: splits/bright_train.txt
+val_list: splits/bright_val.txt
+test_list: splits/bright_test.txt
+
+model:
+  type: retinex_adarenet
+  decompose:
+    channels: 64
+    num_blocks: 6
+  adjust:
+    channels: 32
+    num_blocks: 4
+  rl:
+    enabled: true
+    steps: 4
+    hidden_dim: 256
+    
+loss:
+  reconstruction: l1
+  perceptual: vgg
+  perceptual_weight: 0.1
+  consistency: 0.01
+  
+train:
+  lr: 1e-4
+  total_iters: 200000

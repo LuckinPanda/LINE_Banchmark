@@ -1,0 +1,10 @@
+data/LSRW/Train/Low/Huawei__02106.jpg|data/LSRW/Train/High/Huawei__02106.jpg
+data/LSRW/Train/Low/Nikon__2419.jpg|data/LSRW/Train/High/Nikon__2419.jpg
+data/LSRW/Train/Low/Huawei__00735.jpg|data/LSRW/Train/High/Huawei__00735.jpg
+data/LSRW/Train/Low/Nikon__1492.jpg|data/LSRW/Train/High/Nikon__1492.jpg
+data/LSRW/Train/Low/Huawei__00543.jpg|data/LSRW/Train/High/Huawei__00543.jpg
+data/LSRW/Train/Low/Huawei__01320.jpg|data/LSRW/Train/High/Huawei__01320.jpg
+data/LSRW/Train/Low/Nikon__869.jpg|data/LSRW/Train/High/Nikon__869.jpg
+data/LSRW/Train/Low/Huawei__02239.jpg|data/LSRW/Train/High/Huawei__02239.jpg
+data/LSRW/Train/Low/Huawei__01740.jpg|data/LSRW/Train/High/Huawei__01740.jpg
+data/LSRW/Train/Low/Huawei__02167.jpg|data/LSRW/Train/High/Huawei__02167.jpg

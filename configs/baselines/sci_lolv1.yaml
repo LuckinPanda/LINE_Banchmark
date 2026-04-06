@@ -1,0 +1,22 @@
+# ============================================================
+# SCI - LOLv1 Training Config
+# ============================================================
+
+method: SCI
+exp_group: A_cross_domain
+train_set: LOLv1
+
+train_list: splits/lolv1_train.txt
+val_list: splits/lolv1_val.txt
+test_list: splits/lolv1_test.txt
+
+model:
+  type: sci
+
+train:
+  lr: 0.0001
+  lr_schedule: constant
+  warmup_iters: 0
+
+dataloader:
+  num_workers: 0

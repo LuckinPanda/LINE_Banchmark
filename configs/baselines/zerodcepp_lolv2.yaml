@@ -1,0 +1,33 @@
+# ============================================================
+# Zero-DCE++ - LOLv2-Rea Training Config
+# ============================================================
+
+method: Zero-DCE++
+exp_group: A_in_domain
+train_set: LOLv2-Rea
+
+train_list: splits/lolv2_rea_train.txt
+val_list: splits/lolv2_rea_val.txt
+test_list: splits/lolv2_rea_test.txt
+
+model:
+  type: zerodcepp
+  # Zero-DCE++ 是无监督方法，不需要 GT
+  num_iters: 8          # 曲线估计迭代次数
+
+# Zero-DCE 特有损失
+loss:
+  spatial_consistency: 1.0
+  exposure_control: 10.0
+  color_constancy: 5.0
+  illumination_smoothness: 200.0
+  
+train:
+  lr: 0.0001
+  lr_schedule: constant    # 固定学习率，避免Cosine T_max=0
+  warmup_iters: 0
+  # Zero-DCE 是无监督的，但这里我们用配对数据做实验
+  unsupervised: false
+
+dataloader:
+  num_workers: 0  # 禁用多进程，避免small dataset deadlock

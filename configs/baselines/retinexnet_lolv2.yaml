@@ -1,0 +1,48 @@
+# ============================================================
+# RetinexNet - LOLv2-Rea Training Config
+# Deep Retinex Decomposition for Low-Light Enhancement
+# ============================================================
+
+method: RetinexNet
+exp_group: A_in_domain
+train_set: LOLv2-Rea
+
+# 数据路径
+train_list: splits/lolv2_rea_train.txt
+val_list: splits/lolv2_rea_val.txt
+test_list: splits/lolv2_rea_test.txt
+
+# 模型配置
+model:
+  type: retinexnet
+  # Decomposition network
+  decom_channel: 64
+  # Relight network  
+  relight_channel: 64
+  
+# 损失函数
+loss:
+  # Decomposition phase
+  decom_reconstruction: 1.0
+  decom_smoothness: 0.5
+  decom_consistency: 0.5
+  # Relight phase
+  relight_reconstruction: 1.0
+  relight_smoothness: 0.5
+
+# 训练参数（覆盖 common）
+train:
+  lr: 0.001                              # 原始论文使用 0.001
+  lr_schedule: constant                  # 固定学习率（避免小iters时scheduler异常）
+  warmup_iters: 0
+  total_iters: 200000
+  batch_size: 16
+  crop_size: 256
+  optimizer: adam
+  
+  # RetinexNet 特有：两阶段训练
+  # 如需分阶段，可在代码中检测 total_iters 和设置 phases
+  # 目前统一为单个端到端训练
+
+dataloader:
+  num_workers: 0  # 禁用多进程，避免small dataset deadlock

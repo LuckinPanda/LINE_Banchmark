@@ -1,0 +1,46 @@
+# ============================================================
+# Ours (Retinex-AdaReNet) - LOLv2-Rea Training Config
+# 继承 common.yaml
+# ============================================================
+
+method: Ours
+exp_group: A_in_domain
+train_set: LOLv2-Rea
+
+# 数据路径
+train_list: splits/lolv2_rea_train.txt
+val_list: splits/lolv2_rea_val.txt
+test_list: splits/lolv2_rea_test.txt
+
+# 模型配置
+model:
+  type: retinex_adarenet
+  # 基于 Retinex 分解的自适应网络
+  decompose:
+    channels: 64
+    num_blocks: 6
+  adjust:
+    channels: 32
+    num_blocks: 4
+  # RL 模块
+  rl:
+    enabled: true
+    steps: 4
+    hidden_dim: 256
+    
+# 损失函数
+loss:
+  reconstruction: l1        # L1 重建损失
+  perceptual: vgg           # VGG 感知损失
+  perceptual_weight: 0.1
+  consistency: 0.01         # Retinex 一致性约束
+  
+# 特定训练参数（覆盖 common）
+train:
+  lr: 0.0001
+  lr_schedule: constant       # 固定学习率，避免Cosine T_max=0
+  warmup_iters: 0             # 小迭代数时避免warmup导致T_max为0
+  total_iters: 200000
+
+dataloader:
+  num_workers: 0  # 禁用多进程，避免small dataset deadlock

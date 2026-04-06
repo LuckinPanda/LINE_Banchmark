@@ -1,0 +1,21 @@
+# Data and experiment artifacts
+data/
+logs/
+runs/
+results/
+experiments/
+experiments_master_export/
+
+# Archives and logs
+*.zip
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

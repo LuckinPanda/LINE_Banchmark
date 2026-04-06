@@ -1,0 +1,6 @@
+data/LOLv2-Rea/Train/Low/low00603.png|data/LOLv2-Rea/Train/Normal/normal00603.png
+data/LOLv2-Rea/Train/Low/low00278.png|data/LOLv2-Rea/Train/Normal/normal00278.png
+data/LOLv2-Rea/Train/Low/low00657.png|data/LOLv2-Rea/Train/Normal/normal00657.png
+data/LOLv2-Rea/Train/Low/low00381.png|data/LOLv2-Rea/Train/Normal/normal00381.png
+data/LOLv2-Rea/Train/Low/low00288.png|data/LOLv2-Rea/Train/Normal/normal00288.png
+data/LOLv2-Rea/Train/Low/low00291.png|data/LOLv2-Rea/Train/Normal/normal00291.png

@@ -1,0 +1,15 @@
+data/LOLv1_eval15/low/1.png|data/LOLv1_eval15/high/1.png
+data/LOLv1_eval15/low/111.png|data/LOLv1_eval15/high/111.png
+data/LOLv1_eval15/low/146.png|data/LOLv1_eval15/high/146.png
+data/LOLv1_eval15/low/179.png|data/LOLv1_eval15/high/179.png
+data/LOLv1_eval15/low/22.png|data/LOLv1_eval15/high/22.png
+data/LOLv1_eval15/low/23.png|data/LOLv1_eval15/high/23.png
+data/LOLv1_eval15/low/493.png|data/LOLv1_eval15/high/493.png
+data/LOLv1_eval15/low/547.png|data/LOLv1_eval15/high/547.png
+data/LOLv1_eval15/low/55.png|data/LOLv1_eval15/high/55.png
+data/LOLv1_eval15/low/665.png|data/LOLv1_eval15/high/665.png
+data/LOLv1_eval15/low/669.png|data/LOLv1_eval15/high/669.png
+data/LOLv1_eval15/low/748.png|data/LOLv1_eval15/high/748.png
+data/LOLv1_eval15/low/778.png|data/LOLv1_eval15/high/778.png
+data/LOLv1_eval15/low/780.png|data/LOLv1_eval15/high/780.png
+data/LOLv1_eval15/low/79.png|data/LOLv1_eval15/high/79.png
